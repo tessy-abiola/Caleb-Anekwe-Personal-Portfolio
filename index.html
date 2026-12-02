@@ -4,13 +4,20 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Caleb Anekwe — Graphic Designer &amp; Motion Designer</title>
-    <meta name="description" content="Caleb Anekwe is a graphic and motion designer from Nigeria with 4+ years of experience in brand identity, social media design, motion graphics and UI/UX." />
+    <title>Caleb Anekwe — Brand Designer &amp; Strategist</title>
+    <meta name="description" content="Caleb Anekwe is a brand designer and strategist building distinctive brand identities and visual systems for ambitious founders and growing brands." />
     <meta name="theme-color" content="#0a0a0c" />
-    <meta property="og:title" content="Caleb Anekwe — Graphic Designer & Motion Designer" />
-    <meta property="og:description" content="Brand identity, social media design, motion graphics and UI/UX." />
+    <meta property="og:title" content="Caleb Anekwe — Brand Designer & Strategist" />
+    <meta property="og:description" content="Distinctive brand identities and visual systems for ambitious founders and growing brands." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="/images/caleb.webp" />
+    <script>
+      // Name-reveal intro: shown on every fresh page load. No storage is read,
+      // so it can never be skipped by stale or unavailable session state.
+      document.documentElement.classList.add("intro-active");
+      // Failsafe: never leave the page locked if scripts fail to load.
+      setTimeout(function () { document.documentElement.classList.remove("intro-active"); }, 6000);
+    </script>
   </head>
   <body>
     <div id="root"></div>

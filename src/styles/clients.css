@@ -1,0 +1,86 @@
+/* src/styles/clients.css — logo marquee */
+
+.clients {
+  --k: 1; /* logo scale, reduced on small screens */
+  padding: clamp(8px, 2vw, 24px) 0 clamp(72px, 10vw, 128px);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.clients-title {
+  display: flex;
+  width: 100%;
+  gap: 24px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+  color: var(--text-muted);
+}
+.clients-title::after {
+  content: "";
+  flex: 1;
+  align-self: center;
+  height: 1px;
+  background: var(--line);
+}
+
+.marquees { display: grid; gap: clamp(16px, 2.4vw, 28px); }
+
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-left var(--dur) linear infinite;
+  will-change: transform;
+}
+.marquee[data-direction="right"] .marquee-track { animation-name: marquee-right; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+.marquee-half { display: flex; flex: none; align-items: center; }
+
+/* Spacing lives in padding (not gap), so both halves are exactly equal in width. */
+.marquee-item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: calc(72px * var(--k));
+  padding: 0 clamp(36px, 5.5vw, 84px);
+}
+.marquee-item img {
+  width: auto;
+  max-width: none;
+  height: calc(var(--h) * var(--k));
+  opacity: 0.74;
+  user-select: none;
+  transition: opacity 0.3s var(--ease);
+}
+.marquee-item:hover img { opacity: 1; }
+
+@keyframes marquee-left {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes marquee-right {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@media (max-width: 640px) {
+  .clients { --k: 0.72; }
+  .marquee-item { padding: 0 clamp(28px, 9vw, 44px); }
+}
+
+/* Reduced motion: a still, centred row — each logo once, no second row. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; }
+  .marquee-half { flex-wrap: wrap; justify-content: center; }
+  .marquee-half[aria-hidden="true"],
+  .marquee-item.is-dup,
+  .marquee--b { display: none; }
+  .marquee-item { padding: 12px clamp(20px, 4vw, 40px); }
+}

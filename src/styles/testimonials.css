@@ -1,0 +1,110 @@
+/* src/styles/testimonials.css — reviews slider */
+
+.reviews { background: var(--bg); border-top: 1px solid var(--line); }
+
+.reviews .eyebrow { margin-bottom: clamp(32px, 5vw, 56px); }
+
+/* ── Track ────────────────────────────────────────────────── */
+.reviews-track {
+  --card-w: clamp(240px, 74vw, 340px);
+  --edge: max(var(--gutter), calc((100% - var(--max)) / 2)); /* lines the first card up with the page grid */
+  display: flex;
+  gap: clamp(12px, 1.5vw, 18px);
+  padding: 4px var(--edge);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--edge);
+  scrollbar-width: none;
+  cursor: grab;
+}
+.reviews-track::-webkit-scrollbar { display: none; }
+.reviews-track.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+
+/* ── Review card ──────────────────────────────────────────── */
+.review {
+  flex: 0 0 var(--card-w);
+  display: flex;
+  min-height: clamp(170px, 15vw, 200px);
+  scroll-snap-align: start;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  user-select: none;
+}
+
+.review-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  margin: 0;
+  padding: clamp(20px, 2vw, 28px);
+  font-family: var(--font-display);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+/* Typographic opening quote, set in the accent colour. */
+.review-text::before {
+  content: "\201C";
+  font-size: 1.6em;
+  line-height: 0.55;
+  height: 0.5em;
+  color: var(--blue-text);
+}
+.review-text--xl { font-size: clamp(32px, 3vw, 40px); }
+.review-text--lg { font-size: clamp(22px, 2vw, 27px); }
+.review-text--md { font-size: clamp(19px, 1.7vw, 23px); line-height: 1.18; letter-spacing: -0.02em; }
+
+/* ── Controls ─────────────────────────────────────────────── */
+.reviews-controls {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 40px);
+  margin-top: clamp(22px, 3vw, 32px);
+}
+.reviews-buttons { display: flex; gap: 12px; flex-shrink: 0; }
+.reviews-btn {
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.25s var(--ease), border-color 0.25s var(--ease), opacity 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.reviews-btn:hover:not(:disabled) { background: var(--blue); border-color: var(--blue); }
+.reviews-btn:active:not(:disabled) { transform: scale(0.94); }
+.reviews-btn:disabled { opacity: 0.35; cursor: default; }
+
+.reviews-progress {
+  --w: 100%;
+  --x: 0%;
+  flex: 1;
+  height: 2px;
+  background: var(--line-strong);
+  overflow: hidden;
+}
+.reviews-progress span {
+  display: block;
+  height: 100%;
+  width: var(--w);
+  margin-left: var(--x);
+  background: var(--blue);
+  transition: margin-left 0.12s linear;
+}
+
+@media (max-width: 640px) {
+  .reviews-btn { width: 44px; height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews-progress span, .reviews-btn { transition: none; }
+}

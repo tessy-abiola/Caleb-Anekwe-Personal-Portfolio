@@ -69,7 +69,7 @@ export default function Contact() {
     <section id="contact" className="section contact" aria-labelledby="contact-title">
       <div className="container contact-grid">
         <div className="contact-intro reveal" ref={headerRef}>
-          <span className="eyebrow contact-eyebrow">05 &mdash; Contact</span>
+          <span className="eyebrow contact-eyebrow">06 &mdash; Contact</span>
           <h2 id="contact-title" className="contact-title">
             Have a project in mind? Let&rsquo;s talk.
           </h2>

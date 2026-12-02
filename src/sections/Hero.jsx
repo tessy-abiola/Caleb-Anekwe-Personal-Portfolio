@@ -1,6 +1,7 @@
 // src/sections/Hero.jsx
 
-import { PROFILE, HERO_FACTS } from "../data/content.js";
+import { PROFILE, HERO, HERO_FACTS } from "../data/content.js";
+import Counter from "../components/Counter.jsx";
 import { scrollToId } from "../components/scrollTo.js";
 import "../styles/hero.css";
 
@@ -17,18 +18,18 @@ export default function Hero() {
           <div className="hero-text">
             <p className="eyebrow hero-eyebrow">
               <span className="hero-dot" aria-hidden="true" />
-              Graphic Designer <span aria-hidden="true">|</span> Motion Designer
+              {HERO.eyebrow}
             </p>
 
             <h1 id="hero-title" className="hero-headline">
-              I design brands people <span className="hero-accent">remember.</span>
+              {HERO.headline}
             </h1>
 
             <p className="hero-sub">
-              I&rsquo;m {PROFILE.name}, a designer with 4+ years of experience across brand
-              identity, social media, motion graphics and UI/UX, taking work from first
-              concept to production-ready delivery.
+              {HERO.sub}
             </p>
+
+            <p className="hero-audience">{HERO.audience}</p>
 
             <div className="hero-actions">
               <a className="btn btn--primary" href="#work" onClick={(e) => go(e, "work")}>
@@ -62,10 +63,12 @@ export default function Hero() {
         </div>
 
         <dl className="hero-facts">
-          {HERO_FACTS.map(({ value, label }) => (
+          {HERO_FACTS.map(({ from, to, suffix, label }) => (
             <div key={label} className="hero-fact">
               <dt className="hero-fact-label">{label}</dt>
-              <dd className="hero-fact-value">{value}</dd>
+              <dd className="hero-fact-value">
+                <Counter from={from} to={to} suffix={suffix} />
+              </dd>
             </div>
           ))}
         </dl>

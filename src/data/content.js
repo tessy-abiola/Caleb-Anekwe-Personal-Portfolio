@@ -3,7 +3,7 @@
 
 export const PROFILE = {
   name: "Caleb Anekwe",
-  title: "Graphic Designer | Motion Designer",
+  title: "Brand Designer & Strategist",
   email: "calebanekwe@gmail.com",
   location: "Nigeria",
   photo: "/images/caleb.webp",
@@ -25,11 +25,19 @@ export const NAV_LINKS = [
   { id: "contact", label: "Contact" },
 ];
 
+export const HERO = {
+  eyebrow: "Brand Designer & Strategist",
+  headline: "Transforming ideas into impactful brand experiences.",
+  sub: "I build distinctive brand identities and visual systems that position businesses for growth.",
+  audience: "For ambitious founders & growing brands.",
+};
+
+// `from` / `to` drive the count-up animation; `to` + `suffix` is the final value.
 export const HERO_FACTS = [
-  { value: "4+", label: "Years designing" },
-  { value: "6", label: "Roles across teams" },
-  { value: "30%", label: "Engagement increase" },
-  { value: "Open", label: "To new opportunities" },
+  { from: 1, to: 5, suffix: "", label: "Years of experience" },
+  { from: 0, to: 100, suffix: "+", label: "Completed projects" },
+  { from: 1, to: 10, suffix: "+", label: "Countries" },
+  { from: 1, to: 6, suffix: "", label: "Roles across teams" },
 ];
 
 export const PROJECTS = [
@@ -92,15 +100,15 @@ export const PROJECTS = [
 ];
 
 export const ABOUT_PARAGRAPHS = [
-  "I'm a graphic and motion designer with more than four years of experience building brands, campaigns and social content for teams in Nigeria and abroad.",
-  "My work moves between brand identity, logo and typography, social media systems, motion graphics and UI/UX for web and mobile. I take projects from brief to production-ready files, and I keep the visual language consistent wherever it shows up: a feed, a flyer, an event screen or an app.",
-  "I've worked in remote, hybrid, contract and full-time settings, usually across several projects at once and against tight deadlines. At Creative Groove, data-informed creative direction contributed to a 30% increase in audience engagement.",
+  "I'm a brand designer and strategist with five years of experience building identities, visual systems and campaigns for founders and growing businesses across more than ten countries.",
+  "My work starts with how a business should be positioned and ends in a visual system that holds together everywhere it appears: logo and typography, social media, motion graphics, and UI/UX for web and mobile. I take projects from brief to production-ready files.",
+  "I've worked in remote, hybrid, contract and full-time settings, usually across several projects at once and against tight deadlines, with teams in Nigeria and abroad.",
   "Alongside Adobe Creative Suite, Figma, Canva and CapCut, I use AI tools such as Midjourney and Nano Banana as part of my process. I'm currently available for new opportunities.",
 ];
 
 export const ABOUT_FACTS = [
   { label: "Based in", value: "Nigeria" },
-  { label: "Focus", value: "Brand identity, social media, motion, UI/UX" },
+  { label: "Focus", value: "Brand identity, visual systems, social media, motion, UI/UX" },
   { label: "Education", value: "B.Sc. Mathematics, University of Ibadan (2022 – 2025)" },
   { label: "Status", value: "Available for new opportunities" },
 ];
@@ -210,4 +218,24 @@ export const TOOLS = [
   { name: "CapCut" },
   { name: "Midjourney", note: "AI-assisted" },
   { name: "Nano Banana", note: "AI-assisted" },
+];
+
+// Logos supplied by Caleb, processed to a single tonal treatment (see public/images/logos).
+// w/h are the natural pixel size of each file and drive the optical sizing in the marquee.
+export const LOGOS = [
+  { name: "PayRep", src: "/images/logos/payrep.png", w: 720, h: 197 },
+  { name: "Premiumpoint", src: "/images/logos/premiumpoint.png", w: 720, h: 114 },
+  { name: "Doorcas Africa", src: "/images/logos/doorcas-africa.png", w: 720, h: 265 },
+  { name: "NO4get", src: "/images/logos/no4get.png", w: 720, h: 173 },
+  { name: "Mylola", src: "/images/logos/mylola.png", w: 441, h: 140 },
+];
+
+// Reviews, worded exactly as received. Text only: no names, platforms or labels are shown.
+export const TESTIMONIALS = [
+  { id: "r1", text: "Omg! I'm short of words. I LOVE IT!" },
+  { id: "r2", text: "Wow! This is incredible!" },
+  { id: "r3", text: "This is really awesome!" },
+  { id: "r5", text: "Well done my brother" },
+  { id: "r6", text: "Well done Caleb" },
+  { id: "r7", text: "Wow,I really love this!" },
 ];

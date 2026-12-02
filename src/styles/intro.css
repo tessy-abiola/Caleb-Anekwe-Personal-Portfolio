@@ -1,0 +1,67 @@
+/* src/styles/intro.css — name reveal */
+
+/* Hold the page still, and keep the hero hidden, until the curtain lifts. */
+html.intro-active { overflow: hidden; }
+html.intro-active .hero-container { opacity: 0; animation: none; }
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+  background: var(--bg);
+  transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+.intro.is-exit { transform: translateY(-100%); }
+
+.intro-inner { display: inline-flex; flex-direction: column; align-items: stretch; }
+
+.intro-name {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.28em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(48px, 11vw, 156px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--text);
+}
+.intro-word { display: inline-flex; overflow: hidden; padding: 0 0.06em 0.06em 0; margin-right: -0.06em; }
+.intro-letter {
+  display: inline-block;
+  transform: translateY(108%);
+  animation: introLetter 0.85s var(--ease) forwards;
+  animation-delay: calc(120ms + var(--i) * 50ms);
+}
+@keyframes introLetter { to { transform: none; } }
+
+.intro-rule {
+  height: 3px;
+  margin-top: clamp(14px, 2vw, 26px);
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: introRule 0.9s var(--ease) 0.75s forwards;
+}
+@keyframes introRule { to { transform: scaleX(1); } }
+
+.intro-tag {
+  margin-top: clamp(14px, 1.8vw, 22px);
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(16px, 2.3vw, 30px);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--text-muted);
+  opacity: 0;
+  transform: translateY(10px);
+  animation: introTag 0.75s var(--ease) 0.95s forwards;
+}
+.intro-pipe { margin: 0 0.45em; color: var(--blue-text); font-weight: 400; }
+@keyframes introTag { to { opacity: 1; transform: none; } }
